@@ -1,0 +1,7 @@
+venv/
+model.pt
+xception.h5
+*.pyd
+*.dll
+*.lib
+__pycache__/
