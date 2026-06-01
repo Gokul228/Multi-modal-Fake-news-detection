@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="center-box">
+    <div class="card-glass w-100" style="max-width:600px;">
+        <h3 class="text-center mb-2">Paste news text</h3>
+        <p class="text-center text-white-50 small mb-4">Paste the text you want to check.</p>
+
+        <form action="/predict" method="post">
+            <textarea name="news" class="form-control mb-3" rows="5" placeholder="Paste news here..." required></textarea>
+
+            <button class="btn-custom-primary w-100">Predict</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="center-box">
+<div class="card-glass w-100" style="max-width:600px;">
+    <h3 class="text-center mb-2">New account</h3>
+    <p class="text-center text-white-50 small mb-4">Profile photo is optional. Fill in your details below.</p>
+
+    <form action="/newuser" method="post" enctype="multipart/form-data">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input type="text" name="name" class="form-control" placeholder="Name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <input type="number" name="age" class="form-control" placeholder="Age" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <select name="gender" class="form-select">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </div>
+
+        <input type="text" name="mobile" class="form-control mb-3" placeholder="Mobile" required>
+        <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
+
+        <input type="text" name="district" class="form-control mb-3" placeholder="District" maxlength="250">
+
+        <label class="form-label">Profile photo <span class="text-white-50 fw-normal">(optional)</span></label>
+        <input type="file" name="file" class="form-control mb-3" accept="image/*">
+
+        <input type="text" name="uname" class="form-control mb-3" placeholder="Username" required>
+        <input type="password" name="pas" class="form-control mb-3" placeholder="Password" required>
+
+        <button class="btn-custom-primary w-100">Register</button>
+    </form>
+</div>
+</div>
+{% endblock %}

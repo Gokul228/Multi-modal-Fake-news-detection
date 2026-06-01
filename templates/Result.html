@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<style>
+.result-wrap { max-width: 420px; margin: 0 auto; }
+.conf-glow {
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 28px rgba(96, 165, 250, 0.45), 0 0 60px rgba(124, 92, 191, 0.25);
+  line-height: 1;
+}
+.speedo-wrap { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35)); }
+</style>
+
+<div class="center-box">
+    <div class="card-glass text-center result-wrap">
+        {% if res == 'Fake' %}
+            <h1 class="display-5 fw-bold mb-2" style="color:#f87171;">Fake</h1>
+        {% elif res == 'Uncertain' %}
+            <h1 class="display-5 fw-bold mb-2" style="color:#fbbf24;">Uncertain</h1>
+        {% else %}
+            <h1 class="display-5 fw-bold mb-2" style="color:#4ade80;">Real</h1>
+        {% endif %}
+
+        <div class="speedo-wrap mx-auto" style="max-width:280px;">
+            <svg viewBox="0 0 200 122" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                    <linearGradient id="spArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f87171"/>
+                        <stop offset="45%" style="stop-color:#fbbf24"/>
+                        <stop offset="100%" style="stop-color:#4ade80"/>
+                    </linearGradient>
+                    <filter id="spGlow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="1.8" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <path d="M 28 100 A 72 72 0 0 1 172 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 28 100 A 72 72 0 0 1 172 100" fill="none" stroke="url(#spArc)" stroke-width="14" stroke-linecap="round"
+                      stroke-dasharray="226.2" stroke-dashoffset="226.2" filter="url(#spGlow)">
+                    <animate attributeName="stroke-dashoffset" from="226.2" to="{{ (226.2 * (100 - confidence) / 100)|round(3) }}"
+                             dur="1.35s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
+                </path>
+                <g transform="translate(100,100)">
+                    <g>
+                        <line x1="0" y1="0" x2="0" y2="-66" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" filter="url(#spGlow)"/>
+                        <animateTransform attributeName="transform" type="rotate"
+                            from="-90 0 0" to="{{ (-90 + 180 * confidence / 100)|round(3) }} 0 0"
+                            dur="1.35s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
+                    </g>
+                    <circle r="11" cx="0" cy="0" fill="#1e1b4b" stroke="rgba(167,139,250,0.85)" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="mt-1 mb-4">
+            <span id="conf-disp" class="conf-glow display-2 fw-bold text-white">0</span><span class="fs-2 fw-semibold text-white-50">%</span>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a href="/Predict" class="btn-custom-primary" style="text-decoration:none;">Text</a>
+            <a href="/Upload" class="btn-nav-ghost" style="text-decoration:none;">File</a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+  var target = {{ confidence }};
+  if (target > 100) target = 100;
+  if (target < 0) target = 0;
+  var el = document.getElementById("conf-disp");
+  var dur = 1350;
+  var t0 = performance.now();
+  function tick(now) {
+    var p = Math.min(1, (now - t0) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    var v = target * eased;
+    if (p >= 1) {
+      el.textContent = (Math.round(target * 10) % 10 === 0) ? String(Math.round(target)) : target.toFixed(1);
+    } else {
+      el.textContent = v.toFixed(1);
+      requestAnimationFrame(tick);
+    }
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+{% endblock %}

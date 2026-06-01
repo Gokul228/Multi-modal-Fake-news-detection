@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="center-box">
+    <div class="card-glass text-center" style="max-width:500px;">
+        <h2 class="text-center mb-2">Result</h2>
+        <p class="text-center text-white-50 small mb-4">Label and confidence for your upload.</p>
+
+        <img src="{{ url_for('static', filename='uploads/' + img) }}" class="img-fluid mb-3 rounded-3 mx-auto d-block" alt="Uploaded image" style="max-height:320px;object-fit:contain;">
+
+        <h3>{{prediction}}</h3>
+        <p>Confidence: {{res}}%</p>
+
+        <a href="/ImPredict" class="btn-custom-primary mt-3">Try Again</a>
+    </div>
+</div>
+{% endblock %}

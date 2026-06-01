@@ -1,0 +1,13 @@
+Flask>=2.3,<4
+mysql-connector-python>=8.0
+numpy>=1.24
+torch>=2.0
+transformers>=4.30
+tqdm
+scikit-learn
+pandas>=2.0
+accelerate>=0.25
+tensorflow>=2.12
+tf-keras>=2.15
+Pillow>=9.0
+python-dotenv>=1.0

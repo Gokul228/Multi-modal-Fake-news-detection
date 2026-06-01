@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:640px;">
+    <h2 class="text-center mb-2">Your profile</h2>
+    <p class="text-center text-white-50 small mb-4">Use the menu above for text or image checks.</p>
+
+    {% for item in data %}
+    <div class="card-glass text-center">
+        {% if item[7] %}
+        <img src="{{ url_for('static', filename='uploads/' + item[7]) }}" width="120" height="120" class="mb-3 rounded-circle object-fit-cover" alt="Profile">
+        {% else %}
+        <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center bg-white bg-opacity-10 text-white-50 fw-semibold user-select-none" style="width:120px;height:120px;font-size:2rem;" aria-hidden="true">{{ (item[1][0] if item[1] else '?')|upper }}</div>
+        {% endif %}
+
+        <h4 class="mb-1">{{ item[1] }}</h4>
+        <p class="text-white-50 mb-0">{{ item[5] }}</p>
+        {% if item[6] %}
+        <p class="small text-white-50 mt-3 mb-0"><span class="text-white-50">District:</span> {{ item[6] }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+        <a href="/Predict" class="btn-custom-primary" style="text-decoration:none;">Analyze text</a>
+        <a href="/Upload" class="btn-nav-ghost" style="text-decoration:none;">Upload .txt</a>
+        <a href="/ImPredict" class="btn-nav-ghost" style="text-decoration:none;">Analyze image</a>
+    </div>
+</div>
+{% endblock %}

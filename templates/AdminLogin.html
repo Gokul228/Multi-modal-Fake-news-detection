@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="center-box">
+    <div class="card-glass" style="max-width:400px;">
+        <h3 class="text-center mb-2">Admin sign in</h3>
+        <p class="text-center text-white-50 small mb-4">Access the user overview.</p>
+
+        <form action="/adminlogin" method="post">
+            <input type="text" name="uname" class="form-control mb-3" placeholder="Username">
+            <input type="password" name="pas" class="form-control mb-3" placeholder="Password">
+            <button class="btn-custom-primary w-100">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

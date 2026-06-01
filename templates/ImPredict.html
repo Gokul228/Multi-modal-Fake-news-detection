@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="center-box">
+    <div class="card-glass" style="max-width:500px; width:100%;">
+        <h3 class="text-center mb-2">Upload a news image</h3>
+        <p class="text-center text-white-50 small mb-4">Choose an image file to upload.</p>
+
+        <form action="/impredict1" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" class="form-control mb-3" required>
+            <button class="btn-custom-primary w-100">Predict Image</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
